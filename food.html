@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>健食搭配</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Microsoft YaHei", sans-serif;
+        }
+        body {
+            background-color: #fef5f9;
+        }
+        .navbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: #fff;
+            padding: 12px 40px;
+            box-shadow: 0 2px 8px rgba(232, 120, 162, 0.1);
+            position: sticky;
+            top: 0;
+            z-index:999;
+        }
+        .logo {
+            color: #e85a8c;
+            font-weight: bold;
+            font-size: 50px;
+        }
+        .nav-links {
+            display: flex;
+            gap: 40px;
+        }
+        .nav-links a {
+            text-decoration: none;
+            color: #555;
+            font-size: 20px;
+        }
+        .nav-links a.active {
+            color: #e85a8c;
+            font-weight: bold;
+            border-bottom: 2px solid #e85a8c;
+        }
+        .search-box {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .search-box input {
+            padding: 6px 12px;
+            border: 1px solid #eee;
+            border-radius: 20px;
+            outline: none;
+        }
+        .search-btn {
+            background: #b366cc;
+            color: #fff;
+            border: none;
+            padding: 6px 18px;
+            border-radius: 20px;
+            cursor: pointer;
+        }
+        .container{
+            max-width:1200px;
+            margin:50px auto;
+            padding:0 20px;
+        }
+        .page-title{
+            text-align:center;
+            font-size:30px;
+            color:#e85a8c;
+            margin-bottom:40px;
+        }
+        .two-col{
+            display:grid;
+            grid-template-columns:1fr 1fr;
+            gap:30px;
+        }
+        .col-box{
+            background:#fff;
+            padding:25px;
+            border-radius:16px;
+            box-shadow:0 4px 15px #eee;
+        }
+        .item-title{
+            font-size:18px;
+            color:#e85a8c;
+            padding:15px 0;
+            border-bottom:1px solid #fce4ec;
+            cursor:pointer;
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+        }
+        .item-desc{
+            padding:15px;
+            color:#555;
+            line-height:1.8;
+            display:none;
+        }
+        .real-img{
+            width:100%;
+            height:200px;
+            border-radius:10px;
+            object-fit:cover;
+            margin:10px 0 15px;
+        }
+        .desc-tit{
+            font-weight:bold;
+            color:#333;
+            margin:12px 0 6px;
+            font-size:16px;
+        }
+        footer{
+            text-align:center;
+            padding:25px;
+            color:#999;
+            background:#fff;
+            margin-top:60px;
+        }
+    </style>
+</head>
+<body>
+    <div class="navbar">
+        <div class="logo">悦己塑形</div>
+        <div class="nav-links">
+            <a href="index.html">首页</a >
+            <a href="plan.html">塑形方案</a >
+            <a href="food.html" class="active">健食搭配</a >
+            <a href="myplan.html">我的计划</a >
+        </div>
+        <div class="search-box">
+            <input type="text" id="searchVal" placeholder="搜索方案/食谱">
+            <button class="search-btn" onclick="searchGo()">搜索</button>
+        </div>
+    </div>
+    <div class="container">
+        <h2 class="page-title">🥗 全品类科学健康饮食搭配指南</h2>
+        <div class="two-col">
+            <div class="col-box">
+                <div class="item-title" onclick="toggleFood('f1')">减脂早餐搭配 <span>+</span></div>
+                <div class="item-desc" id="f1">
+                    <img src="img/pic7.jpg" alt="减脂早餐" style="width: 300px;height: 300px;">
+                    <div class="desc-tit">一、核心饮食原则</div>
+                    <p>高蛋白+慢碳水+低糖少油，拒绝精制甜食、油炸主食。</p >
+                    <div class="desc-tit">二、优选健康食材</div>
+                    <p>水煮鸡蛋、无糖豆浆、纯牛奶、即食燕麦、玉米、紫薯、全麦吐司、山药。</p >
+                    <div class="desc-tit">三、三套实用早餐搭配</div>
+                    <p>1.双鸡蛋+无糖豆浆一杯<br>2.燕麦牛奶粥+水煮蛋+小番茄<br>3.半根玉米+无糖酸奶</p >
+                    <div class="desc-tit">四、最佳进食时间</div>
+                    <p>早上7:00-9:00吃完，高效唤醒身体全天新陈代谢。</p >
+                </div>
+                <div class="item-title" onclick="toggleFood('f2')">营养减脂午餐 <span>+</span></div>
+                <div class="item-desc" id="f2">
+                    <img src="img/pic8.jpg" alt="减脂午餐" style="width: 300px;height: 300px;">
+                    <div class="desc-tit">一、黄金饮食配比</div>
+                    <p>1份优质蛋白 + 2份时令绿叶蔬菜 + 少量粗粮主食。</p >
+                    <div class="desc-tit">二、优质蛋白食材</div>
+                    <p>鸡胸肉、新鲜鱼虾、瘦牛肉、虾仁、嫩豆腐、去皮鸡腿肉。</p >
+                    <div class="desc-tit">三、健康主食替换</div>
+                    <p>糙米、杂粮饭、红薯、藜麦、芋头，减少白米饭白面条摄入。</p >
+                    <div class="desc-tit">四、推荐烹饪方式</div>
+                    <p>清蒸、水煮、清炒、凉拌为主，杜绝红烧、油炸、卤制重口味做法。</p >
+                </div>
+                <div class="item-title" onclick="toggleFood('f3')">清淡减脂晚餐 <span>+</span></div>
+                <div class="item-desc" id="f3">
+                    <img src="img/pic9.jpg" alt="减脂晚餐" style="width: 300px;height: 300px;">
+                    <div class="desc-tit">一、晚餐饮食准则</div>
+                    <p>少主食、多蔬菜、适量优质蛋白，每餐七分饱即可。</p >
+                    <div class="desc-tit">二、优选低脂晚餐</div>
+                    <p>混合蔬菜沙拉、菌菇清汤、水煮时蔬、虾仁蒸蛋、凉拌鸡胸肉丝。</p >
+                    <div class="desc-tit">三、严格禁止食物</div>
+                    <p>火锅、烧烤、夜宵、泡面、重油重盐外卖全部杜绝。</p >
+                    <div class="desc-tit">四、最晚用餐时间</div>
+                    <p>晚上19点前结束晚餐，睡前3小时不再进食任何食物。</p >
+                </div>
+            </div>
+            <div class="col-box">
+                <div class="item-title" onclick="toggleFood('f4')">低卡解馋小食 <span>+</span></div>
+                <div class="item-desc" id="f4">
+                    <img src="img/pic10.jpg" alt="低卡零食" style="width: 300px;height: 300px;">
+                    <div class="desc-tit">一、最佳加餐时间段</div>
+                    <p>上午10点、下午3点，避开正餐前后一小时。</p >
+                    <div class="desc-tit">二、放心吃健康零食</div>
+                    <p>无糖原味酸奶、原味坚果、小黄瓜、圣女果、蓝莓、原味海苔。</p >
+                    <div class="desc-tit">三、减脂黑名单零食</div>
+                    <p>蛋糕、饼干、薯片、糖果、奶茶、蜜饯、膨化食品全部避开。</p >
+                    <div class="desc-tit">四、食用量控制</div>
+                    <p>少量食用仅缓解嘴馋，绝对不能替代正餐食用。</p >
+                </div>
+                <div class="item-title" onclick="toggleFood('f5')">科学饮水规划 <span>+</span></div>
+                <div class="item-desc" id="f5">
+                    <img src="img/pic11.jpg" alt="健康饮水" style="width: 300px;height: 300px;">
+                    <div class="desc-tit">一、每日标准饮水量</div>
+                    <p>减脂人群每日1500-2000ml温开水，全天分次均匀饮用。</p >
+                    <div class="desc-tit">二、黄金喝水时段</div>
+                    <p>晨起空腹温水、餐前半小时喝水、运动前后及时补水。</p >
+                    <div class="desc-tit">三、可饮用健康饮品</div>
+                    <p>白开水、淡绿茶、纯黑咖啡、无糖鲜榨柠檬水。</p >
+                    <div class="desc-tit">四、坚决拒绝饮品</div>
+                    <p>各类奶茶、果汁、碳酸饮料、功能性甜饮料、酒水饮品。</p >
+                </div>
+                <div class="item-title" onclick="toggleFood('f6')">饮食避雷指南 <span>+</span></div>
+                <div class="item-desc" id="f6">
+                    <img src="img/pic12.jpg" alt="饮食避雷" style="width: 300px;height: 300px;">
+                    <div class="desc-tit">一、隐形高热量食物</div>
+                    <p>香甜沙拉酱、蚝油、勾芡浓汤、红烧菜品、腌制卤味肉类。</p >
+                    <div class="desc-tit">二、极易踩坑坏习惯</div>
+                    <p>三餐不规律、暴饮暴食、极端节食、完全不吃主食、只吃水煮菜。</p >
+                    <div class="desc-tit">三、减脂饮食核心宗旨</div>
+                    <p>少油、少盐、少糖，优先选择天然原生态食材。</p >
+                    <div class="desc-tit">四、长期养成好习惯</div>
+                    <p>慢慢调整清淡饮食口味，既能快速瘦身，还能永久养成易瘦体质。</p >
+                </div>
+            </div>
+        </div>
+    </div>
+    <footer>© 2026 悦己塑形 | 吃对食物轻松变瘦</footer>
+    <script>
+        function toggleFood(id){
+            let d = document.getElementById(id);
+            d.style.display = d.style.display === "block" ? "none" : "block";
+        }
+        function searchGo(){
+            let key = document.getElementById("searchVal").value.trim().toLowerCase();
+            if(!key){alert("请输入搜索关键词");return;}
+            if(key.includes("塑形")||key.includes("运动")||key.includes("减脂")){
+                location.href="plan.html";
+            }else if(key.includes("饮食")||key.includes("食谱")){
+                location.href="food.html";
+            }else if(key.includes("计划")){
+                location.href="myplan.html";
+            }else{
+                location.href="index.html";
+            }
+        }
+        document.getElementById("searchVal").addEventListener("keydown",function(e){
+            if(e.keyCode===13) searchGo();
+        });
+    </script>
+</body>
+</html>

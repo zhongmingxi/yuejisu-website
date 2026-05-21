@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>我的专属塑形计划</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Microsoft YaHei", sans-serif;
+        }
+        body {
+            background-color: #fef5f9;
+        }
+        .navbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: #fff;
+            padding: 12px 40px;
+            box-shadow: 0 2px 8px rgba(232, 120, 162, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 999;
+        }
+        .logo {
+            color: #e85a8c;
+            font-weight: bold;
+            font-size: 50px;
+        }
+        .nav-links {
+            display: flex;
+            gap: 40px;
+        }
+        .nav-links a {
+            text-decoration: none;
+            color: #555;
+            font-size: 20px;
+        }
+        .nav-links a.active {
+            color: #e85a8c;
+            font-weight: bold;
+            border-bottom: 2px solid #e85a8c;
+        }
+        .search-box {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .search-box input {
+            padding: 6px 12px;
+            border: 1px solid #eee;
+            border-radius: 20px;
+            outline: none;
+        }
+        .search-btn {
+            background: #b366cc;
+            color: #fff;
+            border: none;
+            padding: 6px 18px;
+            border-radius: 20px;
+            cursor: pointer;
+        }
+        .container{
+            max-width:850px;
+            margin:50px auto;
+            padding:0 20px;
+        }
+        .page-title{
+            text-align:center;
+            font-size:30px;
+            color:#e85a8c;
+            margin-bottom:40px;
+        }
+        .form-box{
+            background:#fff;
+            padding:35px;
+            border-radius:16px;
+            box-shadow:0 4px 15px #eee;
+        }
+        .form-item{
+            margin:22px 0;
+        }
+        .form-item label{
+            display:block;
+            color:#333;
+            margin-bottom:10px;
+            font-size:15px;
+            font-weight:50px;
+        }
+        .form-item input,.form-item select,.form-item textarea{
+            width:100%;
+            padding:13px;
+            border:1px solid #ddd;
+            border-radius:8px;
+            outline:none;
+            font-size:14px;
+        }
+        .form-item input:focus,.form-item textarea:focus{
+            border-color:#e85a8c;
+        }
+        .check-wrap{
+            display:flex;
+            flex-wrap:wrap;
+            gap:18px;
+        }
+        .check-wrap label{
+            display:inline-flex;
+            align-items:center;
+            gap:6px;
+            cursor:pointer;
+            margin:0;
+        }
+        .sub-btn{
+            width:100%;
+            padding:14px;
+            background:linear-gradient(90deg,#e85a8c,#ff7a9c);
+            color:#fff;
+            border:none;
+            border-radius:8px;
+            font-size:17px;
+            cursor:pointer;
+            margin-top:10px;
+            transition:0.3s;
+        }
+        .sub-btn:hover{
+            opacity:0.9;
+        }
+        .result{
+            margin-top:30px;
+            padding:30px;
+            background:#fef0f5;
+            border-radius:12px;
+            display:none;
+        }
+        .result-title{
+            text-align:center;
+            font-size:20px;
+            color:#e85a8c;
+            font-weight:bold;
+            margin-bottom:20px;
+        }
+        .plan-block{
+            margin:18px 0;
+        }
+        .plan-tit{
+            font-size:16px;
+            color:#333;
+            font-weight:bold;
+            margin:12px 0 6px;
+            border-left:4px solid #e85a8c;
+            padding-left:10px;
+        }
+        .plan-text{
+            color:#555;
+            line-height:1.85;
+            font-size:14px;
+        }
+        footer{
+            text-align:center;
+            padding:25px;
+            color:#999;
+            background:#fff;
+            margin-top:60px;
+        }
+    </style>
+</head>
+<body>
+    <div class="navbar">
+        <div class="logo">悦己塑形</div>
+        <div class="nav-links">
+            <a href="index.html">首页</a >
+            <a href="plan.html">塑形方案</a >
+            <a href="food.html">健食搭配</a >
+            <a href="myplan.html" class="active">我的计划</a >
+        </div>
+        <div class="search-box">
+            <input type="text" id="searchVal" placeholder="搜索方案/食谱">
+            <button class="search-btn" onclick="searchGo()">搜索</button>
+        </div>
+    </div>
+    <div class="container">
+        <h2 class="page-title">📋 填写信息 · 生成专属7天塑形计划</h2>
+        <div class="form-box">
+            <div class="form-item">
+                <label>昵称</label>
+                <input type="text" id="userName" placeholder="请输入你的昵称">
+            </div>
+            <div class="form-item">
+                <label>身高（cm）</label>
+                <input type="number" id="userHeight" placeholder="例如：163">
+            </div>
+            <div class="form-item">
+                <label>当前体重（kg）</label>
+                <input type="number" id="userNowWeight" placeholder="例如：56">
+            </div>
+            <div class="form-item">
+                <label>目标体重（kg）</label>
+                <input type="number" id="userAimWeight" placeholder="例如：49">
+            </div>
+            <div class="form-item">
+                <label>运动基础</label>
+                <select id="userSportBase">
+                    <option value="">请选择</option>
+                    <option value="零基础">零基础 几乎不运动</option>
+                    <option value="轻度运动">轻度运动 每周1-2次</option>
+                    <option value="经常运动">经常运动 每周4次以上</option>
+                </select>
+            </div>
+            <div class="form-item">
+                <label>塑形目标（可多选）</label>
+                <div class="check-wrap">
+                    <label><input type="checkbox" value="全身减脂" class="aimCheck"> 全身减脂</label>
+                    <label><input type="checkbox" value="腰腹瘦腰" class="aimCheck"> 腰腹瘦腰</label>
+                    <label><input type="checkbox" value="瘦腿塑形" class="aimCheck"> 瘦腿塑形</label>
+                    <label><input type="checkbox" value="改善驼背" class="aimCheck"> 改善驼背</label>
+                    <label><input type="checkbox" value="紧致手臂" class="aimCheck"> 紧致手臂</label>
+                    <label><input type="checkbox" value="健康调理" class="aimCheck"> 健康调理</label>
+                </div>
+            </div>
+            <div class="form-item">
+                <label>饮食忌口 / 不爱吃食物</label>
+                <textarea id="userAvoidFood" rows="3" placeholder="不吃牛羊肉、鱼虾、鸡蛋、乳糖不耐等"></textarea>
+            </div>
+            <div class="form-item">
+                <label>日常空闲时间 & 生活习惯</label>
+                <textarea id="userNote" rows="3" placeholder="住校、只有晚上有空、久坐、熬夜等"></textarea>
+            </div>
+            <button class="sub-btn" onclick="createPlan()">一键生成7天运动+饮食全套计划</button>
+            <div class="result" id="planResultBox">
+                <div class="result-title" id="resultHead"></div>
+                <div id="planAllContent"></div>
+            </div>
+        </div>
+    </div>
+    <footer>© 2026 悦己塑形 专属个性化健康塑形系统</footer>
+    <script>
+        const sportData = {
+            "零基础":["晨起拉伸10分钟","晚间居家舒缓操15分钟","靠墙站立矫正体态","坐姿收腹练习","低强度慢走燃脂"],
+            "轻度运动":["全身有氧20分钟","平板支撑分组训练","侧卧瘦腿训练","卷腹瘦腰动作","饭后站立消食"],
+            "经常运动":["间歇燃脂30分钟","力量塑形训练","高强度腰腹训练","腿部深度塑形","循环有氧训练"]
+        };
+        const foodData = {
+            normalBreak:["水煮蛋、无糖豆浆、玉米、紫薯、全麦面包、燕麦粥、无糖酸奶、小番茄"],
+            normalLunch:["杂粮饭、鸡胸肉、瘦猪肉、西兰花、菠菜、冬瓜、菌菇、青菜、豆腐"],
+            normalDinner:["清炒时蔬、蒸南瓜、虾仁、凉拌菜、清汤蔬菜、水煮蛋羹"],
+            snackFood:["黄瓜、圣女果、原味坚果、无糖酸奶、蓝莓、海苔"]
+        };
+        function getChooseAim(){
+            let arr = [];
+            let checks = document.querySelectorAll(".aimCheck:checked");
+            checks.forEach(item=>arr.push(item.value));
+            return arr.length>0 ? arr.join("、") : "无明确偏向塑形";
+        }
+        function createPlan(){
+            let name = document.getElementById("userName").value.trim();
+            let height = document.getElementById("userHeight").value;
+            let nowW = document.getElementById("userNowWeight").value;
+            let aimW = document.getElementById("userAimWeight").value;
+            let sportBase = document.getElementById("userSportBase").value;
+            let avoidFood = document.getElementById("userAvoidFood").value.trim() || "无任何饮食忌口";
+            let note = document.getElementById("userNote").value.trim() || "作息正常，无特殊生活习惯";
+            let aimText = getChooseAim();
+            if(!name||!height||!nowW||!aimW||!sportBase){
+                alert("请完善所有基础信息再生成计划！");
+                return;
+            }
+            let sportList = sportData[sportBase];
+            let sportHtml = "";
+            sportList.forEach(item=>sportHtml += `<li>${item}</li>`);
+            let breakList = foodData.normalBreak.filter(v=>!avoidFood.includes(v));
+            let lunchList = foodData.normalLunch.filter(v=>!avoidFood.includes(v));
+            let dinnerList = foodData.normalDinner.filter(v=>!avoidFood.includes(v));
+            let snackList = foodData.snackFood.filter(v=>!avoidFood.includes(v));
+            let allPlan = `
+                <div class="plan-block">
+                    <div class="plan-tit">一、个人塑形档案</div>
+                    <div class="plan-text">
+                        昵称：${name}<br>
+                        身高：${height}cm  当前体重：${nowW}kg  目标体重：${aimW}kg<br>
+                        运动等级：${sportBase}<br>
+                        塑形方向：${aimText}<br>
+                        饮食忌口：${avoidFood}<br>
+                        生活状态：${note}
+                    </div>
+                </div>
+                <div class="plan-block">
+                    <div class="plan-tit">二、整体执行规则</div>
+                    <div class="plan-text">
+                        1.每周运动5天，休息2天，避免过度疲劳<br>
+                        2.三餐七分饱，不节食不暴食<br>
+                        3.每日饮水1600ml，拒绝甜饮奶茶<br>
+                        4.尽量23点前入睡，保证代谢正常
+                    </div>
+                </div>
+                <div class="plan-block">
+                    <div class="plan-tit">三、每日固定运动安排</div>
+                    <div class="plan-text">
+                        日常训练内容：
+                        <ul style="padding-left:20px;margin:8px 0;">${sportHtml}</ul>
+                        推荐时段：傍晚18:00-21:00，时间不足改为睡前简易训练
+                    </div>
+                </div>
+                <div class="plan-block">
+                    <div class="plan-tit">四、7天通用健康饮食（已避开忌口）</div>
+                    <div class="plan-text">
+                        早餐任选：${breakList.join("、")}<br><br>
+                        午餐搭配：${lunchList.join("、")}<br><br>
+                        清淡晚餐：${dinnerList.join("、")}<br><br>
+                        健康加餐：${snackList.join("、")}
+                    </div>
+                </div>
+                <div class="plan-block">
+                    <div class="plan-tit">五、七天循序渐进进度</div>
+                    <div class="plan-text">
+                        1-2天适应期：低强度运动，调整饮食作息<br>
+                        3-4天进阶期：加长运动时长，严控饮食<br>
+                        5-6天强化期：专攻${aimText}塑形动作<br>
+                        7天休息日：仅拉伸放松，清淡饮食维稳
+                    </div>
+                </div>
+                <div class="plan-block">
+                    <div class="plan-tit">六、温馨注意事项</div>
+                    <div class="plan-text">
+                        运动前后做好热身拉伸，防止肌肉僵硬；食堂就餐优先清淡做法；不必天天称重，每3天记录一次即可，坚持即可稳步达标。
+                    </div>
+                </div>
+            `;
+            document.getElementById("resultHead").innerText = `🎉 ${name}专属7天塑形计划已生成`;
+            document.getElementById("planAllContent").innerHTML = allPlan;
+            document.getElementById("planResultBox").style.display = "block";
+            document.getElementById("planResultBox").scrollIntoView({behavior:"smooth"});
+        }
+        function searchGo(){
+            let key = document.getElementById("searchVal").value.trim().toLowerCase();
+            if(!key){alert("请输入搜索关键词");return;}
+            if(key.includes("塑形")||key.includes("运动")||key.includes("减脂")){
+                location.href="plan.html";
+            }else if(key.includes("饮食")||key.includes("食谱")){
+                location.href="food.html";
+            }else if(key.includes("计划")){
+                location.href="myplan.html";
+            }else{
+                location.href="index.html";
+            }
+        }
+        document.getElementById("searchVal").addEventListener("keydown",function(e){
+            if(e.keyCode===13) searchGo();
+        });
+    </script>
+</body>
+</html>

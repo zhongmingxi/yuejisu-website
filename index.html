@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>悦己塑形 - 首页</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Microsoft YaHei", sans-serif;
+        }
+        body {
+            background-color: #fef5f9;
+            line-height: 1.6;
+        }
+        .navbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: #fff;
+            padding: 12px 40px;
+            box-shadow: 0 2px 8px rgba(232, 120, 162, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 999;
+        }
+        .logo {
+            color: #e85a8c;
+            font-weight: bold;
+            font-size: 50px;
+            letter-spacing: 1px;
+        }
+        .nav-links {
+            display: flex;
+            gap: 40px;
+        }
+        .nav-links a {
+            text-decoration: none;
+            color: #555;
+            font-size: 20px;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+        .nav-links a:hover, .nav-links a.active {
+            color: #e85a8c;
+            font-weight: bold;
+        }
+        .nav-links a.active::after {
+            content: '';
+            position: absolute;
+            bottom: -6px;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: #e85a8c;
+        }
+        .search-box {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .search-box input {
+            padding: 6px 12px;
+            border: 1px solid #eee;
+            border-radius: 20px;
+            outline: none;
+            transition: border 0.3s;
+        }
+        .search-box input:focus {
+            border-color: #e85a8c;
+        }
+        .search-btn {
+            background: #b366cc;
+            color: #fff;
+            border: none;
+            padding: 6px 18px;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        .search-btn:hover {
+            background: #9952b3;
+        }
+        .banner {
+            background: linear-gradient(135deg, #ffeef6 0%, #fff5f8 50%, #f0f9f7 100%);
+            padding: 80px 40px;
+            text-align: center;
+        }
+        .banner h1 {
+            color: #333;
+            font-size: 32px;
+            margin-bottom: 15px;
+        }
+        .banner p {
+            color: #666;
+            font-size: 15px;
+            max-width: 700px;
+            margin: 0 auto 30px;
+        }
+        .banner-btn {
+            background: linear-gradient(90deg, #e85a8c, #ff7a9c);
+            color: #fff;
+            border: none;
+            padding: 12px 35px;
+            border-radius: 25px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 12px rgba(232, 90, 140, 0.3);
+        }
+        .banner-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(232, 90, 140, 0.4);
+        }
+        .features {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+            padding: 50px 40px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .feature-card {
+            background: #fff;
+            padding: 30px 20px;
+            border-radius: 16px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            text-align: center;
+            transition: all 0.3s ease;
+            border: 1px solid #fce4ec;
+        }
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(232, 90, 140, 0.15);
+        }
+        .feature-card h3 {
+            color: #e85a8c;
+            margin: 15px 0;
+            font-size: 16px;
+        }
+        .feature-card p {
+            color: #666;
+            font-size: 13px;
+            line-height: 1.7;
+        }
+        .wish-title {
+            font-size: 32px;
+            color: #e85a8c;
+            text-align: center;
+            margin: 40px 0 10px;
+            font-weight: bold;
+        }
+        .today-recommend {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+        }
+        .recommend-card {
+            background: #fff5f8;
+            border-radius: 12px;
+            padding: 60px 20px 25px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 1px solid #f8e4ec;
+        }
+        .recommend-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 8px 24px rgba(232, 90, 140, 0.18);
+            background: #ffeaf3;
+        }
+        .card-icon {
+            font-size: 40px;
+            margin-bottom: 15px;
+        }
+        .recommend-card h4 {
+            font-size: 16px;
+            color: #333;
+            margin-bottom: 8px;
+        }
+        .recommend-card p {
+            font-size: 13px;
+            color: #666;
+        }
+        .stats {
+            background: linear-gradient(90deg, #e85a8c, #ff7a9c);
+            padding: 40px;
+            text-align: center;
+            color: #fff;
+            margin-top: 50px;
+        }
+        .stats-grid {
+            display: flex;
+            justify-content: center;
+            gap: 80px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        .stat-item h3 {
+            font-size: 36px;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+        .stat-item p {
+            font-size: 15px;
+            opacity: 0.9;
+        }
+        footer {
+            text-align: center;
+            padding: 25px;
+            color: #999;
+            font-size: 13px;
+            background: #fff;
+            border-top: 1px solid #fce4ec;
+        }
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 9999;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.5);
+        }
+        .modal-content {
+            background-color: #fff;
+            margin: 10% auto;
+            padding: 30px;
+            border-radius: 16px;
+            width: 90%;
+            max-width: 500px;
+            position: relative;
+        }
+        .close-modal {
+            position: absolute;
+            right: 20px;
+            top: 15px;
+            font-size: 24px;
+            color: #e85a8c;
+            cursor: pointer;
+        }
+        .modal-content h3 {
+            color: #e85a8c;
+            margin-bottom: 15px;
+        }
+        .modal-content p {
+            color: #555;
+            line-height: 1.8;
+        }
+    </style>
+</head>
+<body>
+    <div class="navbar">
+        <div class="logo">悦己塑形</div>
+        <div class="nav-links">
+            <a href="index.html" class="active">首页</a >
+            <a href="plan.html">塑形方案</a >
+            <a href="food.html">健食搭配</a >
+            <a href="myplan.html">我的计划</a >
+        </div>
+        <div class="search-box">
+            <input type="text" id="searchVal" placeholder="搜索方案/食谱">
+            <button class="search-btn" onclick="searchGo()">搜索</button>
+        </div>
+    </div>
+    <div class="banner">
+        <h1>科学轻食 · 高效塑形</h1>
+        <p>为女性量身打造健康饮食与运动管理方案，轻松养成易瘦体质，塑造理想体态</p >
+        <a href="myplan.html"><button class="banner-btn">开始定制专属计划</button></a >
+    </div>
+    <div class="features">
+        <div class="feature-card">
+            <h3>💪 个性化塑形方案</h3>
+            <p>结合身高体重、运动基础定制训练计划，零基础也能轻松坚持</p >
+        </div>
+        <div class="feature-card">
+            <h3>🥗 科学健食搭配</h3>
+            <p>海量低脂食谱随心选，吃饱不挨饿，告别热量焦虑健康瘦</p >
+        </div>
+        <div class="feature-card">
+            <h3>📋 专属塑形计划</h3>
+            <p>记录日常运动饮食，追踪身材变化，直观见证蜕变过程</p >
+        </div>
+    </div>
+    <h2 class="wish-title">今日精选推荐</h2>
+    <div class="today-recommend">
+        <div class="recommend-card" onclick="openModal('🥗 低卡鸡胸肉沙拉', '300大卡 · 新手友好 · 高蛋白\n\n新鲜鸡胸肉搭配混合生菜、小番茄、牛油果，淋低脂油醋汁，饱腹无负担，减脂午餐首选。')">
+            <div class="card-icon">🥗</div>
+            <h4>低卡鸡胸肉沙拉</h4>
+            <p>低脂饱腹 营养均衡</p >
+        </div>
+        <div class="recommend-card" onclick="openModal('🏃 15分钟居家燃脂操', '无器械 · 零基础入门 · 全身燃脂\n\n动作简单易上手，开合跳、高抬腿组合训练，碎片化时间轻松完成，上班族学生党必备。')">
+            <div class="card-icon">🏃</div>
+            <h4>15分钟居家燃脂操</h4>
+            <p>省时高效 轻松暴汗</p >
+        </div>
+        <div class="recommend-card" onclick="openModal('📊 7天轻食打卡挑战', '规律饮食 · 稳步掉秤 · 养成习惯\n\n三餐科学配比，高蛋白高纤维低GI，不节食不反弹，一周轻松瘦2-3斤。')">
+            <div class="card-icon">📊</div>
+            <h4>7天轻食打卡挑战</h4>
+            <p>循序渐进 健康减脂</p >
+        </div>
+        <div class="recommend-card" onclick="openModal('💡 易瘦体质养成指南', '饮食作息双调理 · 长久维持好身材\n\n从饮水、睡眠、日常习惯全方位调整，改掉易胖坏习惯，永久养成易瘦体质。')">
+            <div class="card-icon">💡</div>
+            <h4>易瘦体质养成指南</h4>
+            <p>由内调理 持久塑形</p >
+        </div>
+    </div>
+    <div id="myModal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeModal()">&times;</span>
+            <h3 id="modalTitle"></h3>
+            <p id="modalText"></p >
+        </div>
+    </div>
+    <div class="stats">
+        <div class="stats-grid">
+            <div class="stat-item">
+                <h3>1000+</h3>
+                <p><用户选择使用></p >
+            </div>
+            <div class="stat-item">
+                <h3>500+</h3>
+                <p><专业塑形方案></p >
+            </div>
+            <div class="stat-item">
+                <h3>500+</h3>
+                <p><低脂健康食谱></p >
+            </div>
+        </div>
+    </div>
+    <footer>
+        © 2026 悦己塑形 专注女性健康体态管理
+    </footer>
+    <script>
+        function openModal(title, text) {
+            document.getElementById("modalTitle").innerText = title;
+            document.getElementById("modalText").innerText = text;
+            document.getElementById("myModal").style.display = "block";
+        }
+        function closeModal() {
+            document.getElementById("myModal").style.display = "none";
+        }
+        window.onclick = function(event) {
+            let modal = document.getElementById("myModal");
+            if (event.target === modal) {
+                modal.style.display = "none";
+            }
+        }
+        function searchGo(){
+            let key = document.getElementById("searchVal").value.trim().toLowerCase();
+            if(!key){alert("请输入搜索关键词");return;}
+            if(key.includes("塑形")||key.includes("运动")||key.includes("减脂")){
+                location.href="plan.html";
+            }else if(key.includes("饮食")||key.includes("食谱")){
+                location.href="food.html";
+            }else if(key.includes("计划")){
+                location.href="myplan.html";
+            }else{
+                location.href="index.html";
+            }
+        }
+        document.getElementById("searchVal").addEventListener("keydown",function(e){
+            if(e.keyCode===13) searchGo();
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>塑形方案</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Microsoft YaHei", sans-serif;
+        }
+        body {
+            background-color: #fef5f9;
+        }
+        .navbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: #fff;
+            padding: 12px 40px;
+            box-shadow: 0 2px 8px rgba(232, 120, 162, 0.1);
+            position: sticky;
+            top: 0;
+            z-index:999;
+        }
+        .logo {
+            color: #e85a8c;
+            font-weight: bold;
+            font-size: 50px;
+        }
+        .nav-links {
+            display: flex;
+            gap: 40px;
+        }
+        .nav-links a {
+            text-decoration: none;
+            color: #555;
+            font-size: 20px;
+        }
+        .nav-links a.active {
+            color: #e85a8c;
+            font-weight: bold;
+            border-bottom: 2px solid #e85a8c;
+        }
+        .search-box {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .search-box input {
+            padding: 6px 12px;
+            border: 1px solid #eee;
+            border-radius: 20px;
+            outline: none;
+        }
+        .search-btn {
+            background: #b366cc;
+            color: #fff;
+            border: none;
+            padding: 6px 18px;
+            border-radius: 20px;
+            cursor: pointer;
+        }
+        .container{
+            max-width:1200px;
+            margin:50px auto;
+            padding:0 20px;
+        }
+        .page-title{
+            text-align:center;
+            font-size:30px;
+            color:#e85a8c;
+            margin-bottom:40px;
+        }
+        .two-col{
+            display:grid;
+            grid-template-columns:1fr 1fr;
+            gap:30px;
+        }
+        .col-box{
+            background:#fff;
+            padding:25px;
+            border-radius:16px;
+            box-shadow:0 4px 15px #eee;
+        }
+        .item-title{
+            font-size:18px;
+            color:#e85a8c;
+            padding:15px 0;
+            border-bottom:1px solid #fce4ec;
+            cursor:pointer;
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+        }
+        .item-desc{
+            padding:15px;
+            color:#555;
+            line-height:1.8;
+            display:none;
+        }
+        .real-img{
+            width:100%;
+            height:200px;
+            border-radius:10px;
+            object-fit:cover;
+            margin:10px 0 15px;
+        }
+        .desc-tit{
+            font-weight:bold;
+            color:#333;
+            margin:12px 0 6px;
+            font-size:16px;
+        }
+        footer{
+            text-align:center;
+            padding:25px;
+            color:#999;
+            background:#fff;
+            margin-top:60px;
+        }
+    </style>
+</head>
+<body>
+    <div class="navbar">
+        <div class="logo">悦己塑形</div>
+        <div class="nav-links">
+            <a href="index.html">首页</a >
+            <a href="plan.html" class="active">塑形方案</a >
+            <a href="food.html">健食搭配</a >
+            <a href="myplan.html">我的计划</a >
+        </div>
+        <div class="search-box">
+            <input type="text" id="searchVal" placeholder="搜索方案/食谱">
+            <button class="search-btn" onclick="searchGo()">搜索</button>
+        </div>
+    </div>
+    <div class="container">
+        <h2 class="page-title">💪 全方位个性化塑形方案</h2>
+        <div class="two-col">
+            <div class="col-box">
+                <div class="item-title" onclick="toggleTxt('txt1')">新手入门塑形 <span>+</span></div>
+                <div class="item-desc" id="txt1">
+                    <img src="img/pic1.jpg" alt="新手居家运动" style="width: 300px;height: 300px;">
+                    <div class="desc-tit">一、适用人群</div>
+                    <p>健身零基础、长期久坐上班族、在校学生、体能较差极少运动人群。</p >
+                    <div class="desc-tit">二、训练时长</div>
+                    <p>每日15-20分钟，每周训练5天，预留2天身体休息恢复。</p >
+                    <div class="desc-tit">三、训练流程</div>
+                    <p>全身关节热身→原地慢走舒缓→全身拉伸舒展→简易肢体活动→放松平复呼吸，全程无跳跃低强度。</p >
+                    <div class="desc-tit">四、训练效果</div>
+                    <p>唤醒沉睡肌肉，改善身体僵硬酸痛，轻松养成运动习惯，平稳度过运动适应期，无肌肉酸痛负担。</p >
+                </div>
+                <div class="item-title" onclick="toggleTxt('txt2')">局部精雕塑形 <span>+</span></div>
+                <div class="item-desc" id="txt2">
+                    <img src="img/pic2.jpg" alt="局部塑形" style="width: 300px;height: 300px;">
+                    <div class="desc-tit">1.腰腹精雕</div>
+                    <p>平板支撑、仰卧卷腹、侧腰扭转，收紧小腹赘肉，打造紧致小蛮腰，改善久坐小肚腩。</p >
+                    <div class="desc-tit">2.腿部线条优化</div>
+                    <p>侧卧抬腿、弓步压腿、小腿拉伸，改善肌肉腿、水肿腿，拉长腿部视觉线条。</p >
+                    <div class="desc-tit">3.肩背体态矫正</div>
+                    <p>开肩扩胸、靠墙站立、背部后展，告别圆肩驼背，薄背显气质。</p >
+                    <div class="desc-tit">4.手臂紧致训练</div>
+                    <p>双臂平举、靠墙夹臂，消除腋下拜拜肉，紧致肩臂线条。</p >
+                </div>
+                <div class="item-title" onclick="toggleTxt('txt3')">全身减脂塑形 <span>+</span></div>
+                <div class="item-desc" id="txt3">
+                    <img src="img/pic3.jpg" alt="全身燃脂" style="width: 300px;height: 300px;">
+                    <div class="desc-tit">一、训练强度</div>
+                    <p>中等强度有氧间歇训练，适合拥有1-2个月运动基础人群。</p >
+                    <div class="desc-tit">二、经典组合动作</div>
+                    <p>开合跳、高抬腿、俯身登山、徒手深蹲、简易波比跳循环训练。</p >
+                    <div class="desc-tit">三、标准训练节奏</div>
+                    <p>运动40秒，休息20秒，一组8个动作，每日完成4-5组，总时长30分钟。</p >
+                    <div class="desc-tit">四、训练作用</div>
+                    <p>快速提升心率，高效燃烧全身多余脂肪，降低体脂率，塑造匀称紧致体态。</p >
+                </div>
+            </div>
+            <div class="col-box">
+                <div class="item-title" onclick="toggleTxt('txt4')">产后恢复塑形 <span>+</span></div>
+                <div class="item-desc" id="txt4">
+                    <img src="img/pic4.jpg" alt="产后恢复" style="width: 300px;height: 300px;">
+                    <div class="desc-tit">一、开始训练时间</div>
+                    <p>顺产满42天复查无恙即可开始，剖腹产满3个月循序渐进开展训练。</p >
+                    <div class="desc-tit">二、核心修复项目</div>
+                    <p>盆底肌收缩修复、腹直肌分离恢复、骨盆体态矫正、腰部力量重建。</p >
+                    <div class="desc-tit">三、动作硬性要求</div>
+                    <p>全程禁止剧烈跳跃、禁止大幅度卷腹，动作轻柔舒缓，以调理修复为主。</p >
+                    <div class="desc-tit">四、长期调理益处</div>
+                    <p>逐步收紧松弛肌肤，恢复孕前优美曲线，改善产后腰酸无力，调理气血兼顾身体健康。</p >
+                </div>
+                <div class="item-title" onclick="toggleTxt('txt5')">周期定制计划 <span>+</span></div>
+                <div class="item-desc" id="txt5">
+                    <img src="img/pic5.jpg"  alt="周期训练表" style="width: 300px;height: 300px;">
+                    <div class="desc-tit">1.7天入门适应计划</div>
+                    <p>低强度活动身体，养成每日运动习惯，初步纠正不良体态。</p >
+                    <div class="desc-tit">2.15天体态优化计划</div>
+                    <p>逐步提升运动强度，加入局部塑形训练，体重与身体围度稳步下降。</p >
+                    <div class="desc-tit">3.30天完整蜕变计划</div>
+                    <p>有氧燃脂+力量塑形双向结合，全面减脂精雕线条，完成整体身材蜕变。</p >
+                    <div class="desc-tit">4.执行规范</div>
+                    <p>固定每日训练时段，规律作息不熬夜，严格搭配健康饮食，瘦身效果翻倍提升。</p >
+                </div>
+                <div class="item-title" onclick="toggleTxt('txt6')">无器械居家训练 <span>+</span></div>
+                <div class="item-desc" id="txt6">
+                    <img src="img/pic6.jpg" alt="徒手居家健身" style="width: 300px;height: 300px;">
+                    <div class="desc-tit">一、场地需求</div>
+                    <p>仅需1-2平方米空闲位置，宿舍、卧室、出租屋均可练习。</p >
+                    <div class="desc-tit">二、器材条件</div>
+                    <p>全程纯自重训练，不需要瑜伽垫、哑铃、弹力带等任何健身器材。</p >
+                    <div class="desc-tit">三、碎片化练习时间</div>
+                    <p>晨起15分钟唤醒身体、午休10分钟放松塑形、睡前20分钟燃脂放松。</p >
+                    <div class="desc-tit">四、适配人群</div>
+                    <p>住校学生、上班族、没时间前往健身房、居家休闲所有人群。</p >
+                </div>
+            </div>
+        </div>
+    </div>
+    <footer>© 2026 悦己塑形 | 科学运动轻松变美</footer>
+    <script>
+        function toggleTxt(id){
+            let dom = document.getElementById(id);
+            dom.style.display = dom.style.display === "block" ? "none" : "block";
+        }
+        function searchGo(){
+            let key = document.getElementById("searchVal").value.trim().toLowerCase();
+            if(!key){alert("请输入搜索关键词");return;}
+            if(key.includes("塑形")||key.includes("运动")||key.includes("减脂")){
+                location.href="plan.html";
+            }else if(key.includes("饮食")||key.includes("食谱")){
+                location.href="food.html";
+            }else if(key.includes("计划")){
+                location.href="myplan.html";
+            }else{
+                location.href="index.html";
+            }
+        }
+        document.getElementById("searchVal").addEventListener("keydown",function(e){
+            if(e.keyCode===13) searchGo();
+        });
+    </script>
+</body>
+</html>
